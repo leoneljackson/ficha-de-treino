@@ -2,6 +2,14 @@
 <html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ficha de treino glúteo e ombro protegido</title>
 <meta name="claude:search" content="Ficha de treino interativa e colorida com quatro treinos de musculação (A, B, C e D) de 45 minutos mais 20 minutos de cardio, com ênfase em glúteos e exercícios que poupam o ombro. Cada treino tem sua cor; cada exercício abre com animação de boneco, passo a passo, erros comuns e séries para marcar. Tem seletor de fase (semanas 1–4 ou 5–12), linha do tempo da sessão e aquecimento explicado. Parece um aplicativo de academia ou uma ficha de treino.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FF5A36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treino">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
@@ -70,6 +78,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .phase button span{display:block;font-size:.8rem;color:var(--ink2)}
 .phase button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .phase button[aria-pressed=true] span{color:var(--bg);opacity:.8}
+.install{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border-radius:16px;padding:12px 14px}
+.install img{width:52px;height:52px;border-radius:12px;display:block}
+.install b{display:block;font-weight:700}
+.install p{margin:2px 0 0;font-size:.88rem;color:var(--ink2)}
+.install .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.install button{border:0;border-radius:99px;padding:10px 16px;min-height:44px;font-weight:700}
+.install .go{background:var(--c);color:var(--on-c)}
+.install .no{background:var(--bg)}
+.install ol{grid-column:1/-1;margin:0;padding-left:1.3em;font-size:.92rem;display:grid;gap:4px}
 .guide{background:var(--surface);border-radius:16px}
 .guide summary{padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
 .guide summary::after{content:"+";font-family:var(--fd);font-size:1.3rem;line-height:1}
@@ -82,6 +99,16 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div class="phase" role="group" aria-label="Fase do treino">
     <button type="button" id="ph1" data-ph="1" aria-pressed="false"><b>Semanas 1–4</b><span>Começo: mais leve</span></button>
     <button type="button" id="ph2" data-ph="2" aria-pressed="true"><b>Semanas 5–12</b><span>Treino completo</span></button>
+  </div>
+  <div class="install" id="install" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div><b>Instale como app no celular</b><p id="instTxt">Fica com ícone na tela de início, abre em tela cheia e funciona sem internet na academia.</p></div>
+    <ol id="instIos" hidden>
+      <li>Toque no botão Compartilhar do Safari (o quadrado com a seta para cima).</li>
+      <li>Escolha "Adicionar à Tela de Início".</li>
+      <li>Toque em "Adicionar". O ícone "Treino" aparece na tela do celular.</li>
+    </ol>
+    <div class="acts"><button type="button" class="go" id="instGo">Instalar app</button><button type="button" class="no" id="instNo">Agora não</button></div>
   </div>
   <details class="guide" id="guide">
     <summary>Como ler a ficha</summary>
@@ -499,6 +526,7 @@ const dark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'
 function applyColor(){
   const c=CORES[cur],r=document.documentElement.style;
   r.setProperty('--c',c[0]);r.setProperty('--on-c',c[1]);r.setProperty('--hl',dark()?c[3]:c[2]);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c[0]);
 }
 
 /* ---------- ANIMAÇÃO ---------- */
@@ -598,6 +626,8 @@ const store={
 const $app=document.getElementById('app'), $tabs=document.getElementById('tabs');
 let cur='a';
 try{const s=localStorage.getItem('ficha-gluteo:aba');if(['a','b','c','d'].includes(s))cur=s}catch(e){}
+{const m=location.hash.match(/^#treino-([abcd])$/);if(m)cur=m[1]}
+function setHash(){try{history.replaceState(null,'','#treino-'+cur)}catch(e){}}
 const REPS=/repet|segund|passos|perna|cada|lado/;
 function exId(t,i){return t.id+(i+1)}
 function renderTabs(){
@@ -722,7 +752,7 @@ document.addEventListener('click',ev=>{
   const ph=ev.target.closest('[data-ph]');
   if(ph){fase=+ph.dataset.ph;try{localStorage.setItem('ficha-gluteo:fase',String(fase))}catch(e){}renderPhase();renderTreino();return}
   const tab=ev.target.closest('.tab');
-  if(tab){cur=tab.dataset.t;try{localStorage.setItem('ficha-gluteo:aba',cur)}catch(e){}renderTabs();renderTreino();return}
+  if(tab){cur=tab.dataset.t;try{localStorage.setItem('ficha-gluteo:aba',cur)}catch(e){}setHash();renderTabs();renderTreino();return}
   const go=ev.target.closest('[data-go]');
   if(go){const a=document.getElementById(go.dataset.go);if(!a.classList.contains('cardio'))toggle(a,true);a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
   const pz=ev.target.closest('[data-pause]');
@@ -740,6 +770,30 @@ document.addEventListener('change',ev=>{
 });
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyColor();renderTabs()})}catch(e){}
 new MutationObserver(()=>{applyColor();renderTabs()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#treino-([abcd])$/);if(m&&m[1]!==cur){cur=m[1];renderTabs();renderTreino()}});
+
+/* ---------- APP WEB (instalar no celular, funcionar sem internet) ---------- */
+{
+  const top=(()=>{try{return window.self===window.top}catch(e){return false}})();
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(top&&'serviceWorker' in navigator&&location.protocol==='https:'){
+    addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+  }
+  const box=document.getElementById('install'),go=document.getElementById('instGo'),no=document.getElementById('instNo'),ios=document.getElementById('instIos');
+  let dismissed=false;try{dismissed=localStorage.getItem('ficha-gluteo:instalar')==='nao'}catch(e){}
+  const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let deferred=null;
+  if(top&&!standalone&&!dismissed){
+    addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;box.hidden=false});
+    if(isIos){box.hidden=false;go.textContent='Como instalar'}
+  }
+  go.addEventListener('click',async()=>{
+    if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;box.hidden=true;return}
+    ios.hidden=!ios.hidden;go.textContent=ios.hidden?'Como instalar':'Ocultar passos';
+  });
+  no.addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('ficha-gluteo:instalar','nao')}catch(e){}});
+  addEventListener('appinstalled',()=>{box.hidden=true});
+}
 renderPhase();renderTabs();renderTreino();
 }
 </script>
