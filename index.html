@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ficha de treino glúteo e ombro protegido</title>
+<meta name="claude:search" content="Ficha de treino interativa e colorida com quatro treinos de musculação (A, B, C e D) de 45 minutos mais 20 minutos de cardio, com ênfase em glúteos e exercícios que poupam o ombro. Cada treino tem sua cor; cada exercício abre com animação de boneco, passo a passo, erros comuns e séries para marcar. Tem seletor de fase (semanas 1–4 ou 5–12), linha do tempo da sessão e aquecimento explicado. Parece um aplicativo de academia ou uma ficha de treino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+/* Visual: cores fortes por treino (A coral, B azul, C lima, D rosa), tipografia pesada, faixas de cor de ponta a ponta, bonecos animados encorpados. */
+:root{color-scheme:light;--bg:#FFFFFF;--surface:#F5F2EE;--surface2:#ECE7E1;--ink:#141414;--ink2:#58524B;--line:#E3DDD5;--warn:#C2410C;--warn-soft:#FFEFE4;
+  --c:#FF5A36;--on-c:#FFFFFF;--hl:#E8461F;--fd:"Archivo Black","Arial Black",sans-serif;--fb:"Archivo",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0F0F14;--surface:#1A1A22;--surface2:#262630;--ink:#F4F1EC;--ink2:#ADA69D;--line:#32323E;--warn:#FF9C7A;--warn-soft:#3A2219}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0F0F14;--surface:#1A1A22;--surface2:#262630;--ink:#F4F1EC;--ink2:#ADA69D;--line:#32323E;--warn:#FF9C7A;--warn-soft:#3A2219}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+</style>
+</head><body>
+
+<style>
+.hero{background:var(--c);color:var(--on-c);padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+.hero .wrap{padding-block:24px 20px}
+.hero h1{font-size:clamp(2.6rem,9vw,4.4rem);letter-spacing:-.01em}
+.hero p{margin:10px 0 0;font-size:1.05rem;max-width:46ch;font-weight:500}
+.hero .pic{position:relative;aspect-ratio:1.45}
+.hero .pic svg{width:100%;height:100%;display:block}
+.hero .tag{display:inline-block;margin-top:14px;font-weight:700;font-size:.9rem;background:var(--on-c);color:var(--c);border-radius:99px;padding:4px 12px}
+@media(max-width:560px){.hero .wrap{grid-template-columns:1fr;padding-block:22px 10px}.hero .pic{max-width:420px;width:100%;margin:0 auto}}
+.hero .pic .ln{stroke:var(--on-c)}.hero .pic .hd{fill:var(--on-c)}.hero .pic .ln.hl{stroke:var(--on-c)}
+.hero .pic .floor{stroke:var(--on-c);opacity:.35}.hero .pic .bn,.hero .pic .blk{stroke:var(--on-c);fill:var(--on-c);opacity:.3}
+.hero .pic .ghost .ln,.hero .pic .ghost .hd{opacity:.5}
+.hero .pic .glow{fill:var(--on-c);opacity:.18}
+.hero .pic .eq{fill:var(--on-c)}.hero .pic .eqs{stroke:var(--on-c)}
+.hero .pic .dot{fill:var(--on-c);opacity:.14}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Ficha de treino</h1>
+      <p>4 treinos por semana: 45 min de musculação e 20 min de cardio. Foco no bumbum, sem forçar o ombro.</p>
+      <span class="tag" id="heroTag">Treino A</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-block:10px}
+.tab{border:0;border-radius:14px;padding:8px 6px;min-height:58px;text-align:center;background:var(--surface);transition:transform .15s}
+.tab b{display:block;font-family:var(--fd);font-weight:400;font-size:1.7rem;line-height:1}
+.tab span{display:block;font-size:.72rem;line-height:1.2;margin-top:3px;color:var(--ink2)}
+.tab[aria-selected=true]{background:var(--tc);color:var(--to)}
+.tab[aria-selected=true] span{color:var(--to);opacity:.9}
+.tab:not([aria-selected=true]) b{color:var(--th)}
+.tab:active{transform:scale(.97)}
+</style>
+<div class="bar"><div class="wrap"><nav class="tabs" id="tabs" role="tablist" aria-label="Treinos"></nav></div></div>
+
+<style>
+.top{display:grid;gap:12px;margin-top:18px}
+.phase{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface);border-radius:16px;padding:6px}
+.phase button{border:0;background:none;border-radius:12px;padding:10px 8px;min-height:52px;line-height:1.2}
+.phase button b{display:block;font-family:var(--fd);font-weight:400;font-size:1.05rem}
+.phase button span{display:block;font-size:.8rem;color:var(--ink2)}
+.phase button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.phase button[aria-pressed=true] span{color:var(--bg);opacity:.8}
+.guide{background:var(--surface);border-radius:16px}
+.guide summary{padding:14px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.guide summary::after{content:"+";font-family:var(--fd);font-size:1.3rem;line-height:1}
+.guide[open] summary::after{content:"–"}
+.guide dl{margin:0;padding:0 16px 16px;display:grid;gap:12px}
+.guide dt{font-weight:700}
+.guide dd{margin:2px 0 0;color:var(--ink2)}
+</style>
+<div class="wrap top">
+  <div class="phase" role="group" aria-label="Fase do treino">
+    <button type="button" id="ph1" data-ph="1" aria-pressed="false"><b>Semanas 1–4</b><span>Começo: mais leve</span></button>
+    <button type="button" id="ph2" data-ph="2" aria-pressed="true"><b>Semanas 5–12</b><span>Treino completo</span></button>
+  </div>
+  <details class="guide" id="guide">
+    <summary>Como ler a ficha</summary>
+    <dl>
+      <div><dt>Repetição e série</dt><dd>Repetição é fazer o movimento uma vez (descer e subir). Série é um grupo de repetições seguidas. Exemplo: "3 séries de 12" = faça 12, descanse, faça 12, descanse, faça 12.</dd></div>
+      <div><dt>"8 a 12 repetições"</dt><dd>Escolha um peso com o qual você consiga fazer pelo menos 8 e no máximo 12. Quando conseguir 12 em todas as séries, aumente um pouquinho o peso na próxima vez.</dd></div>
+      <div><dt>Como saber se o peso está certo</dt><dd>As 2 últimas repetições ficam difíceis, mas você ainda faz o movimento bonito, sem balançar o corpo. Cada série diz quando parar: por exemplo, "pare quando ainda conseguiria fazer mais 2". Não precisa chegar ao limite.</dd></div>
+      <div><dt>Descanso</dt><dd>Tempo parado entre uma série e outra. Use o cronômetro do celular.</dd></div>
+      <div><dt>Aquecimento</dt><dd>O item 0 de cada treino leva 6 minutos e prepara o corpo e o ombro. Depois, o primeiro exercício pesado começa com uma "série de aquecimento": metade do peso, só para ensaiar.</dd></div>
+      <div><dt>Semanas 1–4 e 5–12</dt><dd>Use o botão acima. No começo a ficha tira 1 série dos exercícios maiores e pede mais folga em cada série. Na semana 12, faça só metade das séries para o corpo descansar e depois recomece.</dd></div>
+      <div><dt>Ombro</dt><dd>Uma dor leve (até 3 numa escala de 0 a 10) que passa logo é aceitável. Se doer mais, ou se o ombro piorar no dia seguinte, pule o exercício e avise o fisioterapeuta. Nada de levantar peso acima da cabeça.</dd></div>
+      <div><dt>Não conhece o aparelho?</dt><dd>Na primeira vez, peça ao professor da academia para ajustar o banco e mostrar o movimento. Anote os ajustes (altura do banco, furo do encosto) para as próximas vezes.</dd></div>
+      <div><dt>As animações</dt><dd>Toque num exercício para abrir: o boneco colorido mostra o movimento, a sombra clarinha mostra onde ele termina e o círculo colorido marca o músculo que trabalha. O botão "Pausar" congela o boneco na posição final.</dd></div>
+    </dl>
+  </details>
+</div>
+
+<style>
+.thead{margin:26px 0 12px;display:grid;gap:4px}
+.thead .k{font-weight:700;color:var(--hl);font-size:.95rem}
+.thead h2{font-size:clamp(1.6rem,5.5vw,2.3rem)}
+.thead .m{color:var(--ink2);font-size:.92rem}
+.tl{display:flex;gap:3px;height:34px;margin:6px 0 4px}
+.tl button{border:0;border-radius:6px;background:color-mix(in srgb,var(--c) 22%,var(--surface));font-weight:700;font-size:.78rem;padding:0;overflow:hidden}
+.tl button:nth-child(even){background:color-mix(in srgb,var(--c) 40%,var(--surface))}
+.tl button.cd{background:var(--ink);color:var(--bg)}
+.tl-cap{font-size:.75rem;color:var(--ink2);display:flex;justify-content:space-between;margin-bottom:14px}
+
+.ex{background:var(--surface);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.exrow{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:12px 14px;min-height:64px}
+.exn{width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font-family:var(--fd);font-size:1.15rem}
+.ex.done .exn{background:var(--ink);color:var(--bg)}
+.ex.done .exn::before{content:"✓"}
+.ex.done .exn span{display:none}
+.exname{font-weight:700;font-size:1.05rem;line-height:1.25;display:block}
+.exmeta{font-size:.82rem;color:var(--ink2);margin-top:2px;display:block}
+.chev{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:var(--fd);font-size:1rem;transition:transform .2s}
+.exrow[aria-expanded=true] .chev{transform:rotate(45deg)}
+.ex.cardio{background:var(--ink);color:var(--bg)}
+.ex.cardio .exn{background:var(--bg);color:var(--ink)}
+.ex.cardio .exmeta,.ex.cardio .d{color:var(--bg);opacity:.75}
+.ex.cardio .set{background:transparent;border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+
+.panel{padding:0 14px 18px;display:grid;gap:16px}
+.fig{background:color-mix(in srgb,var(--c) 14%,var(--bg));border-radius:14px;padding:6px}
+.fig svg{display:block;width:100%;height:auto;max-height:280px}
+.figcap{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--ink2);padding:2px 6px 4px}
+.figcap a{color:var(--hl);font-weight:700}
+.figcap button{background:var(--bg);border:0;border-radius:99px;padding:4px 10px;font-size:.8rem;font-weight:600}
+.mus{margin:0;font-size:.95rem;color:var(--ink2)}.mus b{color:var(--ink)}
+.panel h3{font-size:1.05rem;margin-bottom:8px}
+.panel ol,.panel ul{margin:0;padding-left:1.25em;display:grid;gap:5px}
+.panel li::marker{color:var(--hl);font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tip{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.tip b{color:var(--hl)}
+.sh{background:var(--warn-soft);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.sh b{color:var(--warn)}
+.sets{display:grid;gap:6px}
+.set{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.set input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--hl)}
+.set label{display:block;cursor:pointer}
+.set .t{font-weight:700}
+.set .d{display:block;font-size:.88rem;color:var(--ink2)}
+.set .r{font-size:.82rem;font-weight:600;display:block;margin-top:2px}
+.set input:checked + label .t{text-decoration:line-through;opacity:.55}
+
+.intro{margin:0;font-size:1rem}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stages div{background:var(--bg);border-radius:12px;padding:10px 8px;font-size:.85rem;font-weight:700;line-height:1.25}
+.stages b{display:block;font-family:var(--fd);font-weight:400;font-size:1.5rem;color:var(--hl);line-height:1}
+.stages span{display:block;font-weight:400;color:var(--ink2);font-size:.78rem;margin-top:3px}
+.drill{border-top:2px dashed var(--line);padding-top:16px;display:grid;gap:12px}
+.dh{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center}
+.dn{width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--fd)}
+.drill h4{font-size:1.15rem}
+.dose{font-size:.85rem;color:var(--ink2);font-weight:600}
+.why{margin:0;font-size:.95rem;color:var(--ink2)}.why b{color:var(--ink)}
+
+/* boneco */
+.ln{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+.ln.tr{stroke-width:12}.ln.lb{stroke-width:8.5}
+.ln.hl{stroke:var(--hl)}
+.far{opacity:.45}
+.hd{fill:var(--ink)}
+.ghost .ln,.ghost .hd{opacity:.13}
+.ghost .ln.hl{stroke:var(--ink)}
+.glow{fill:var(--hl);opacity:.22}
+.bn{stroke:var(--ink2);stroke-width:5;stroke-linecap:round;fill:none;opacity:.55}
+.blk{fill:var(--ink2);opacity:.4}
+.floor{stroke:var(--ink2);stroke-width:3;stroke-linecap:round;opacity:.35}
+.eq{fill:var(--ink)}
+.eqs{fill:none;stroke:var(--ink);stroke-width:3.5}
+.cab{stroke:var(--ink2);stroke-width:1.8;stroke-dasharray:3 4;fill:none}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+.notes{margin-top:34px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.note{border-radius:18px;padding:18px;background:var(--surface)}
+.note h2{font-size:1.3rem;margin-bottom:8px}
+.note p{margin:0 0 8px;color:var(--ink2)}.note p:last-child{margin:0}
+.note ul{margin:6px 0 0;padding-left:1.2em;color:var(--ink2);display:grid;gap:4px}
+.note.wk{grid-column:1/-1}
+.note.alert{background:var(--warn-soft)}.note.alert h2{color:var(--warn)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.week div{background:var(--bg);border-radius:10px;padding:8px 2px;text-align:center;font-size:.72rem;color:var(--ink2);line-height:1.2}
+.week div b{display:block;font-family:var(--fd);font-weight:400;font-size:1.3rem;color:var(--ink2)}
+.week div.on{background:var(--dc);color:var(--do)}
+.week div.on b{color:var(--do)}
+footer{padding:28px 0 40px;color:var(--ink2);font-size:.85rem}
+</style>
+<section class="wrap notes">
+  <div class="note wk">
+    <h2>Semana</h2>
+    <p>Quatro treinos, com um dia de folga no meio. Pode trocar os dias, mas evite três treinos seguidos.</p>
+    <div class="week">
+      <div class="on" style="--dc:#FF5A36;--do:#fff"><b>A</b>Seg</div><div class="on" style="--dc:#2F5BFF;--do:#fff"><b>B</b>Ter</div><div><b>–</b>Qua<br>caminhada</div><div class="on" style="--dc:#B8F200;--do:#141414"><b>C</b>Qui</div><div class="on" style="--dc:#FF2E8B;--do:#fff"><b>D</b>Sex</div><div><b>–</b>Sáb<br>caminhada</div><div><b>–</b>Dom</div>
+    </div>
+  </div>
+  <div class="note">
+    <h2>Cardio: 20 minutos depois da musculação</h2>
+    <p>Num ritmo em que dá para conversar, mas não para cantar. Faça depois dos exercícios de força, para chegar a eles com energia.</p>
+    <ul>
+      <li>Esteira subindo: velocidade 5 a 6, inclinação 6 a 10, sem segurar na barra da frente.</li>
+      <li>Bicicleta: peso moderado, pedalando num ritmo constante.</li>
+      <li>Escada: devagar, mãos só encostando no apoio.</li>
+      <li>Elíptico: segure só nas alças paradas do meio, sem empurrar com os braços.</li>
+      <li>Evite remo e natação enquanto o ombro estiver com bursite.</li>
+    </ul>
+    <p style="margin-top:8px">Opcional a partir da semana 5, só no Treino D: na bicicleta, alterne 1 minuto mais forte e 1 minuto leve, 8 vezes, com 3 minutos leves antes e 1 depois.</p>
+  </div>
+  <div class="note">
+    <h2>Mounjaro e treino</h2>
+    <ul>
+      <li>Coma algo com proteína 1 a 2 horas antes (iogurte, ovos, whey com fruta). Não treine em jejum.</li>
+      <li>Leve uma garrafa de água e beba aos poucos durante o treino.</li>
+      <li>Dia de enjoo, noite mal dormida ou dose nova: faça só 2 séries de cada exercício, bem leve, e troque o cardio por uma caminhada.</li>
+      <li>Proteína do dia: cerca de 85 a 110 g, divididas em 3 ou 4 refeições.</li>
+    </ul>
+  </div>
+  <div class="note alert">
+    <h2>Pare e procure o médico se</h2>
+    <ul>
+      <li>Tontura, vista escurecendo, tremedeira ou suor frio durante o treino.</li>
+      <li>Dor forte na barriga, que pode ir para as costas.</li>
+      <li>Vômito ou diarreia que não deixam você beber água.</li>
+      <li>Dor no ombro acima de 3 (de 0 a 10) que piora no dia seguinte, ou braço fraco de repente.</li>
+      <li>Dor no peito, falta de ar fora do normal ou coração disparado.</li>
+    </ul>
+  </div>
+</section>
+<footer class="wrap">Este plano não substitui a orientação do médico, do fisioterapeuta e do professor da academia.</footer>
+
+<script>
+{
+/* ---------- DADOS ---------- */
+/* P(h,t,u,f,legs): quadril, ângulo do tronco, braço, antebraço, tornozelos [x,y,lado do joelho] */
+const P=(h,t,u,f,legs)=>({h,t,u,f,legs});
+const BRIDGE={eq:'none',hl:'leg',a:P([140,134],180,0,0,[[172,140]]),b:P([138,108],142,8,0,[[172,140]])};
+const BRIDGE_W={eq:'db',hl:'leg',a:P([140,134],180,0,0,[[172,140]]),b:P([138,108],142,8,0,[[172,140]])};
+const FRONT_WALK={view:'frente',eq:'none',hl:'leg',a:P([110,76],-90,100,95,[[120,140,-1],[100,140,1]]),b:P([110,76],-90,100,95,[[136,140,-1],[100,140,1]])};
+const SCAP={eq:'db',hl:'arm',a:P([110,72],-90,88,85,[[110,140]]),b:P([110,72],-90,-2,-4,[[110,140]])};
+const ABD={view:'frente',block:[98,100,44,8],eq:'none',hl:'leg',a:P([120,98],-90,110,92,[[104,140,1],[136,140,-1]]),b:P([120,98],-90,110,92,[[72,122,1],[168,122,-1]])};
+const ROW={bench:1,eq:'grip',hl:'arm',cable:[236,124],a:P([100,100],-90,20,20,[[156,126]]),b:P([100,100],-90,160,40,[[156,126]])};
+const RE_SIDE={eq:'db',hl:'arm',a:P([150,120],180,0,80,[[216,124]]),b:P([150,120],180,0,-60,[[216,124]])};
+
+/* Etapas de aquecimento */
+const D_BIKE={n:'Bicicleta leve',dose:'3 a 5 minutos',
+  an:{blocks:[[86,98,26,6],[96,104,6,39],[150,74,14,6],[154,80,5,63],[92,140,70,3]],eq:'grip',hl:'leg',a:P([100,96],-75,30,10,[[128,134],[112,114]]),b:P([100,96],-75,30,10,[[112,114],[128,134]])},
+  por:'Esquenta o corpo e faz o sangue circular mais nos músculos. Músculo e articulação quentes se mexem melhor e se machucam menos.',
+  como:['Ajuste o banco: com o pedal lá embaixo, o joelho fica quase esticado.','Pedale com peso leve, num ritmo confortável.','No último minuto, acelere um pouco.'],
+  sentir:'Respiração um pouco mais rápida, mas dá para conversar. O corpo começa a esquentar.',
+  cuidado:'Segure o guidão de leve, sem jogar o peso do corpo nos braços.'};
+const D_PONTE={n:'Ponte de glúteo no chão',dose:'2 séries de 15 · 20 segundos de pausa',an:BRIDGE,
+  por:'"Acorda" o bumbum antes dos exercícios pesados. Quem passa muito tempo sentada costuma fazer força com a lombar e a coxa, e não com o glúteo.',
+  como:['Deite de barriga para cima, joelhos dobrados, pés no chão, perto do bumbum.','Braços no chão, ao lado do corpo, relaxados.','Aperte o bumbum e suba o quadril até ficar em linha reta dos ombros aos joelhos.','Segure 2 segundos lá em cima e desça devagar.'],
+  sentir:'Calor ou leve queimação no bumbum. Sentiu mais atrás da coxa? Aproxime os pés do bumbum. Sentiu na lombar? Suba um pouco menos.',
+  cuidado:'Não empurre o chão com os braços: o ombro fica solto.'};
+const D_RE={n:'Rotação do ombro com elástico',dose:'2 séries de 15 com cada braço',
+  an:{view:'frente',eq:'grip',hl:'arm',cable:[40,60],a:P([110,72],-90,90,180,[[104,141],[116,141]]),b:P([110,72],-90,90,-10,[[104,141],[116,141]])},
+  por:'Ativa os músculos pequenos que seguram o ombro no lugar (o "manguito rotador"). Com eles ativos, a bursa inflamada fica menos apertada durante o treino.',
+  como:['Prenda o elástico na altura da cintura e fique de lado para ele.','Segure com a mão do braço que fica mais longe do elástico. Cotovelo dobrado em "L" e grudado na cintura (uma toalha enrolada entre o cotovelo e o corpo ajuda).','Comece com a mão na frente da barriga.','Gire o antebraço para fora, como uma porta abrindo, sem desgrudar o cotovelo.','Volte devagar. Depois vire de lado e faça com o outro braço.'],
+  sentir:'Um cansaço leve atrás do ombro. Nunca dor na frente ou em cima do ombro.',
+  cuidado:'Use um elástico fraco. Se doer mais que 3 (de 0 a 10), gire menos ou pule e conte ao fisioterapeuta.'};
+const D_SCAP={n:'Elevação dos braços em "V"',dose:'2 séries de 15 · sem peso ou 0,5 kg',an:SCAP,
+  por:'Fortalece o ombro num caminho em que a bursa fica mais livre. Prepara o ombro para as remadas e o supino. (Na academia chamam de "scaption".)',
+  como:['Em pé, braços ao lado do corpo, polegares apontando para cima.','Abra um pouco os braços para a frente, formando um "V".','Suba até a altura dos ombros, nunca acima.','Desça devagar, contando 3 segundos.'],
+  sentir:'Leve queimação no ombro e no meio das costas.',
+  cuidado:'Não encolha os ombros em direção às orelhas. Se doer, suba só até onde não dói. A animação mostra o corpo de lado.'};
+const D_I={n:'Braços para trás, deitada de bruços',dose:'2 séries de 15',
+  an:{eq:'none',hl:'arm',a:P([150,128],180,0,0,[[216,132]]),b:P([150,128],180,-12,-12,[[216,132]])},
+  por:'Ativa os músculos das costas que puxam a omoplata para baixo. Assim o ombro se move sem apertar a bursa.',
+  como:['Deite de bruços, testa apoiada numa toalha dobrada.','Braços esticados ao lado do corpo, palmas para baixo.','Puxe as omoplatas para baixo, como se fosse guardá-las no bolso de trás da calça.','Levante os braços uns 3 dedos do chão, segure 2 segundos e desça.'],
+  sentir:'Trabalho entre e abaixo das omoplatas.',
+  cuidado:'Não levante a cabeça nem encolha os ombros. O movimento é pequeno mesmo.'};
+const D_LAT={n:'Caminhada lateral com elástico',dose:'2 séries de 12 passos para cada lado',an:FRONT_WALK,
+  por:'Acorda a parte de cima e de lado do bumbum, que mantém o joelho alinhado no leg press e na subida no banco.',
+  como:['Elástico logo acima dos joelhos.','Pés afastados na largura do quadril, joelhos um pouco dobrados.','Dê um passo para o lado e traga a outra perna até a largura do quadril, sem juntar os pés.','12 passos para um lado, 12 de volta.'],
+  sentir:'Queimação na lateral de cima do bumbum.',
+  cuidado:'Joelhos apontando para a frente, sem cair para dentro. Tronco parado.'};
+const D_AGA={n:'Agachamento sem peso',dose:'1 série de 10',
+  an:{eq:'none',hl:'leg',a:P([110,72],-90,20,15,[[110,140]]),b:P([88,102],-62,25,15,[[110,140]])},
+  por:'Solta joelhos, quadril e tornozelos e ensaia o movimento das pernas.',
+  como:['Pés um pouco mais afastados que o quadril, pontas levemente para fora.','Braços para a frente para equilibrar, um pouco abaixo da altura dos ombros.','Desça devagar, como quem vai sentar numa cadeira, até onde as costas continuam retas.','Suba empurrando o chão com o pé inteiro.'],
+  sentir:'Pernas soltas e quentes, sem dor no joelho.',
+  cuidado:'Calcanhares no chão e joelhos na mesma direção dos pés.'};
+const WARM_INTRO='Seis minutos em três etapas: esquentar o corpo, "acordar" os músculos que vão trabalhar e preparar o ombro. Não é para cansar. No fim, a respiração está um pouco mais rápida, o corpo quente e nada dói.';
+const WARM_NEXT='no primeiro exercício pesado, faça a série de aquecimento com mais ou menos metade do peso (10 a 12 repetições) antes das séries principais.';
+
+const TREINOS=[
+{id:'a',letra:'A',nome:'Bumbum e parte de trás da coxa',curto:'Glúteo · Posterior',ex:[
+ {n:'Aquecimento',ini:0,fim:6,warm:1,musc:'Coração, bumbum e ombro',drills:[D_BIKE,D_PONTE,D_RE]},
+ {n:'Elevação pélvica na máquina (hip thrust)',ini:6,fim:17,sets:['aq1','work','work','work','work'],reps:'8 a 12',rest:'2 min',
+  musc:'Bumbum (glúteo) inteiro',
+  passos:['Sente no chão de costas para o banco da máquina, com a parte de cima das costas apoiada nele.','Ajuste a almofada (ou o cinto) sobre o quadril. Pés no chão, afastados na largura do quadril.','Aperte o bumbum e suba o quadril até ficar em linha reta dos ombros aos joelhos.','Segure 1 segundo lá em cima e desça devagar.'],
+  erros:['Arquear a lombar lá em cima: a força tem que vir do bumbum.','Pés muito longe (cansa a coxa de trás) ou muito perto (cansa a frente da coxa).'],
+  dica:'Olhe para a frente, não para o teto. Empurre o chão com os calcanhares. Sem a máquina, faça no banco com uma anilha ou halter sobre o quadril, segurando com as mãos.',
+  ombro:'Na máquina o ombro quase não trabalha. Com peso livre, só segure com as mãos baixas, perto do quadril.',
+  an:{block:[62,112,50,31],eq:'none',hl:'leg',a:P([132,128],-145,30,20,[[168,140]]),b:P([132,100],-186,30,20,[[168,140]])}},
+ {n:'Stiff com halteres',ini:17,fim:26,sets:['aq1','work','work','work'],reps:'8 a 10',rest:'2 min',
+  musc:'Bumbum e parte de trás da coxa',
+  passos:['Em pé, pés na largura do quadril, um halter em cada mão na frente das coxas.','Dobre um pouco os joelhos e deixe-os assim o tempo todo.','Empurre o bumbum para trás e desça os halteres raspando nas pernas, com as costas retas.','Pare quando sentir a parte de trás da coxa esticar (mais ou menos na altura do joelho) e suba apertando o bumbum.'],
+  erros:['Curvar as costas.','Dobrar os joelhos como num agachamento.'],
+  dica:'Imagine que você vai fechar uma porta atrás de você com o bumbum. Comece com halteres leves até pegar o jeito.',
+  ombro:'Ombros para trás, braços só seguram o peso. Se a mão ou o ombro cansarem antes das pernas, use halteres mais leves.',
+  an:{eq:'db',hl:'leg',a:P([110,72],-90,90,90,[[110,140]]),b:P([88,76],-30,90,90,[[110,140]])}},
+ {n:'Cadeira flexora',ini:26,fim:32,sets:['work','work','work'],reps:'10 a 12',rest:'1 min e meio',
+  musc:'Parte de trás da coxa',
+  passos:['Sente e ajuste a almofada de baixo logo acima do calcanhar.','Puxe os calcanhares para baixo e para trás, dobrando os joelhos.','Segure 1 segundo e volte devagar, contando 3 segundos.'],
+  erros:['Levantar o bumbum do banco.','Fazer rápido, sem controlar a volta.'],
+  dica:'A volta lenta é a parte que mais trabalha o músculo.',
+  an:{bench:1,eq:'none',hl:'leg',a:P([110,100],-92,60,10,[[174,106]]),b:P([110,100],-92,60,10,[[130,138]])}},
+ {n:'Cadeira abdutora, tronco para a frente',ini:32,fim:39,sets:['work1','work1','work1'],reps:'15 a 20',rest:'1 min',
+  musc:'Parte de cima e de lado do bumbum',
+  passos:['Sente na máquina com as almofadas do lado de fora dos joelhos.','Incline o tronco para a frente e segure nas pegas do banco.','Abra as pernas o máximo que conseguir, devagar.','Segure 1 segundo abertas e feche devagar, sem deixar o peso bater.'],
+  erros:['Fechar rápido, batendo o peso.','Usar tanto peso que só abre um pouquinho.'],
+  dica:'Inclinar o tronco faz trabalhar mais a parte de cima do bumbum. A animação mostra o corpo de frente.',
+  an:ABD},
+ {n:'Abdominal "inseto morto"',ini:39,fim:45,sets:['core','core'],reps:'8 para cada lado',rest:'45 segundos',
+  musc:'Barriga (abdômen)',
+  passos:['Deite de barriga para cima. Levante as pernas com os joelhos dobrados em "L", canelas paralelas ao chão.','Braços apontando para o teto.','Cole a lombar no chão.','Estique uma perna para a frente, quase encostando no chão, e volte. Depois a outra.'],
+  erros:['Deixar a lombar sair do chão.','Fazer rápido.'],
+  dica:'Solte o ar enquanto estica a perna. Em inglês chamam de "dead bug".',
+  ombro:'Versão fácil e segura: deixe os braços parados apontando para o teto e mexa só as pernas. Se o ombro estiver bem, leve o braço do lado oposto para trás junto com a perna.',
+  an:{eq:'none',hl:'leg',a:P([140,134],180,-90,-90,[[174,100],[174,100]]),b:P([140,134],180,-90,-90,[[204,124],[174,100]])}}
+]},
+{id:'b',letra:'B',nome:'Costas, peito e braços, sem forçar o ombro',curto:'Superior · Barriga',ex:[
+ {n:'Aquecimento do ombro',ini:0,fim:6,warm:1,musc:'Coração, ombro e costas',drills:[D_BIKE,D_SCAP,D_I]},
+ {n:'Remada sentada no cabo',ini:6,fim:14,sets:['aq1','work','work','work'],reps:'10 a 12',rest:'1 min e meio',
+  musc:'Costas e bíceps',
+  passos:['Use o puxador em triângulo (as palmas ficam uma de frente para a outra).','Sente com os pés apoiados, joelhos um pouco dobrados e costas retas.','Puxe o triângulo até a barriga, com os cotovelos raspando no corpo.','Junte as omoplatas no final e volte esticando os braços devagar.'],
+  erros:['Jogar o corpo para trás para puxar.','Subir os ombros em direção às orelhas.'],
+  dica:'Imagine que quer segurar um lápis entre as omoplatas.',
+  an:ROW},
+ {n:'Supino sentado na máquina',ini:14,fim:22,sets:['aq1','work','work','work'],reps:'8 a 12',rest:'1 min e meio',
+  musc:'Peito e parte de trás do braço (tríceps)',
+  passos:['Ajuste o banco para as pegas ficarem na altura do meio do peito. Se a máquina tiver pega com as palmas uma de frente para a outra, use essa.','Costas coladas no encosto, ombros para trás e para baixo.','Empurre para a frente até quase esticar os braços.','Volte devagar, sem deixar os cotovelos passarem da linha das costas.'],
+  erros:['Deixar os ombros subirem.','Voltar tanto que o cotovelo passa para trás do corpo.'],
+  dica:'A máquina guia o movimento, por isso é mais fácil e mais segura que o supino com barra.',
+  ombro:'Se doer, faça só a metade do caminho mais perto dos braços esticados.',
+  an:{bench:1,eq:'grip',hl:'arm',a:P([110,100],-92,-5,-5,[[150,140]]),b:P([110,100],-92,110,-5,[[150,140]])}},
+ {n:'Remada na máquina com apoio no peito',ini:22,fim:29,sets:['work','work','work'],reps:'10 a 12',rest:'1 min',
+  musc:'Costas (meio das costas)',
+  passos:['Ajuste o banco para o peito ficar apoiado na almofada e as pegas na altura dos ombros ou um pouco abaixo.','Segure as pegas com as palmas uma de frente para a outra.','Puxe levando os cotovelos para trás, perto do corpo.','Junte as omoplatas e volte devagar.'],
+  erros:['Tirar o peito do apoio.','Encolher os ombros.'],
+  dica:'O apoio no peito protege a lombar e deixa você só pensar nas costas.',
+  an:ROW},
+ {n:'Rosca com halteres (bíceps)',ini:29,fim:34,sets:['work1','work1'],reps:'12 a 15',rest:'1 min',
+  musc:'Frente do braço (bíceps)',
+  passos:['Em pé, um halter em cada mão, cotovelos colados no corpo.','Suba um halter dobrando o cotovelo, girando a palma para cima.','Desça devagar e faça com o outro braço.'],
+  erros:['Balançar o corpo para subir o peso.','Levar o cotovelo para a frente.'],
+  dica:'Se precisou balançar o corpo, o peso está alto demais.',
+  an:{eq:'db',hl:'arm',a:P([110,72],-90,92,90,[[110,140]]),b:P([110,72],-90,95,-80,[[110,140]])}},
+ {n:'Tríceps na polia com corda',ini:34,fim:39,sets:['work1','work1'],reps:'12 a 15',rest:'1 min',
+  musc:'Parte de trás do braço (tríceps)',
+  passos:['Em pé, de frente para a polia alta, segurando a corda.','Cotovelos grudados nas costelas.','Empurre a corda para baixo até esticar os braços, abrindo as pontas no final.','Volte devagar até o antebraço ficar quase paralelo ao chão.'],
+  erros:['Abrir ou subir os cotovelos.','Debruçar o corpo sobre a corda.'],
+  dica:'Só o antebraço se mexe. O braço fica parado.',
+  an:{eq:'grip',hl:'arm',cable:[136,4],a:P([110,72],-88,95,-20,[[110,140]]),b:P([110,72],-88,95,85,[[110,140]])}},
+ {n:'Abdominal curto no chão',ini:39,fim:43,sets:['core','core'],reps:'12 a 15',rest:'45 segundos',
+  musc:'Barriga (abdômen)',
+  passos:['Deite de barriga para cima, joelhos dobrados, pés no chão.','Cruze os braços sobre o peito.','Solte o ar e tire só os ombros do chão, enrolando o tronco.','Desça devagar.'],
+  erros:['Colocar as mãos atrás da cabeça e puxar o pescoço.','Subir o tronco inteiro: o movimento é curto.'],
+  dica:'Imagine que quer aproximar as costelas do umbigo.',
+  ombro:'Braços cruzados no peito poupam o ombro.',
+  an:{eq:'none',hl:'torso',a:P([140,134],180,0,180,[[172,140]]),b:P([140,134],210,30,-150,[[172,140]])}},
+ {n:'Rotação do ombro deitada de lado',ini:43,fim:45,sets:['ombro','ombro'],reps:'15',rest:'30 segundos',
+  musc:'Músculos que seguram o ombro (manguito rotador)',
+  passos:['Deite de lado sobre o ombro bom, com uma toalha enrolada entre o cotovelo de cima e a cintura.','Cotovelo dobrado em "L", halter bem leve na mão, antebraço apoiado na barriga.','Gire o antebraço para cima, sem tirar o cotovelo da toalha.','Desça devagar.'],
+  erros:['Afastar o cotovelo do corpo para levantar o peso.','Usar peso alto.'],
+  dica:'Comece com 0,5 a 1 kg (ou uma garrafinha de água). Aumente só quando fizer as 15 com facilidade.',
+  an:RE_SIDE}
+]},
+{id:'c',letra:'C',nome:'Bumbum e frente da coxa',curto:'Glúteo · Quadríceps',ex:[
+ {n:'Aquecimento',ini:0,fim:6,warm:1,musc:'Coração, bumbum e pernas',drills:[D_BIKE,D_LAT,D_AGA]},
+ {n:'Leg press, pés no alto da plataforma',ini:6,fim:15,sets:['aq1','work','work','work'],reps:'10 a 12',rest:'2 min',
+  musc:'Bumbum e frente da coxa',
+  passos:['Sente com as costas e o bumbum bem apoiados.','Coloque os pés na parte de cima da plataforma, um pouco mais afastados que o quadril.','Solte as travas e desça até onde o bumbum continua colado no banco.','Empurre com os calcanhares, sem esticar os joelhos até travar.'],
+  erros:['Deixar o bumbum sair do banco no fundo.','Empurrar com a ponta dos pés.'],
+  dica:'Pés no alto e afastados fazem o bumbum trabalhar mais.',
+  ombro:'Segure nas alças do lado do banco sem puxar com força.',
+  an:{bench:1,eq:'none',hl:'leg',a:P([90,110],-145,50,10,[[138,66]]),b:P([90,110],-145,50,10,[[117,87]])}},
+ {n:'Subida no banco (step-up)',ini:15,fim:24,sets:['work','work','work'],reps:'10 com cada perna',rest:'1 min e meio',
+  musc:'Bumbum e frente da coxa',
+  passos:['Fique de frente para um banco ou caixote da altura do joelho (ou mais baixo no começo).','Coloque um pé inteiro em cima.','Suba empurrando com o pé de cima, sem dar impulso com a perna de baixo.','Desça devagar com a outra perna. Faça as 10 e troque.'],
+  erros:['Dar impulso com o pé que está no chão.','Deixar o joelho de cima cair para dentro.'],
+  dica:'Comece sem peso e segurando em algo para equilibrar. Quando ficar fácil, segure halteres leves ao lado do corpo.',
+  ombro:'Com halteres, os braços só ficam pendurados ao lado do corpo.',
+  an:{block:[118,129,52,14],eq:'none',hl:'leg',a:P([92,80],-82,95,95,[[132,128],[90,140]]),b:P([128,62],-86,95,95,[[132,128],[120,124]])}},
+ {n:'Cadeira extensora',ini:24,fim:30,sets:['work','work','work'],reps:'12 a 15',rest:'1 min',
+  musc:'Frente da coxa',
+  passos:['Ajuste o encosto para o joelho ficar na direção do eixo (a "dobradiça") da máquina.','Apoie a almofada na parte de baixo da canela, perto do pé.','Estique as pernas e segure 1 segundo.','Desça devagar.'],
+  erros:['Chutar o peso com impulso.','Levantar o bumbum do assento.'],
+  dica:'Aperte bem a coxa lá em cima.',
+  an:{bench:1,eq:'none',hl:'leg',a:P([110,100],-92,60,10,[[144,134]]),b:P([110,100],-92,60,10,[[176,100]])}},
+ {n:'Cadeira abdutora, costas apoiadas',ini:30,fim:37,sets:['work1','work1','work1'],reps:'15 a 20',rest:'1 min',
+  musc:'Parte de cima e de lado do bumbum',
+  passos:['Sente com as costas apoiadas no encosto e as almofadas do lado de fora dos joelhos.','Abra as pernas o máximo que conseguir, devagar.','Segure 1 segundo abertas.','Feche devagar, sem deixar o peso bater.'],
+  erros:['Fechar rápido, batendo o peso.','Usar tanto peso que só abre um pouquinho.'],
+  dica:'No Treino A você faz com o tronco inclinado; hoje, com as costas apoiadas. As duas versões se completam. A animação mostra o corpo de frente.',
+  an:ABD},
+ {n:'Ponte de glúteo no chão',ini:37,fim:41,sets:['work1','work1'],reps:'20',rest:'45 segundos',
+  musc:'Bumbum (glúteo)',
+  passos:['Deite de barriga para cima, joelhos dobrados, pés no chão perto do bumbum.','Aperte o bumbum e suba o quadril até ficar em linha reta dos ombros aos joelhos.','Desça até quase encostar no chão e suba de novo, sem parar.'],
+  erros:['Empurrar com a lombar em vez do bumbum.','Descansar com o quadril no chão entre as repetições.'],
+  dica:'É o último exercício de bumbum do dia: tudo bem sentir queimar.',
+  an:BRIDGE},
+ {n:'Prancha com os antebraços no chão',ini:41,fim:45,sets:['core','core'],reps:'20 a 40 segundos',rest:'45 segundos',
+  musc:'Barriga (abdômen)',
+  passos:['Apoie os antebraços no chão, cotovelos embaixo dos ombros.','Estique as pernas e fique na ponta dos pés, com o corpo reto da cabeça aos pés.','Aperte o bumbum e a barriga e segure.'],
+  erros:['Deixar o quadril cair.','Empinar o bumbum.'],
+  dica:'Começo mais fácil: apoie os joelhos no chão em vez da ponta dos pés.',
+  ombro:'Se pesar no ombro, troque pelo abdominal "inseto morto" do Treino A.',
+  an:{eq:'none',hl:'torso',a:P([130,118],-171,90,180,[[196,138]]),b:P([130,116],-171,90,180,[[196,138]])}}
+]},
+{id:'d',letra:'D',nome:'Bumbum completo e costas',curto:'Glúteo · Costas',ex:[
+ {n:'Aquecimento',ini:0,fim:6,warm:1,musc:'Coração, pernas e ombro',drills:[D_BIKE,D_AGA,D_RE]},
+ {n:'Agachamento sumô com halter',ini:6,fim:15,sets:['aq1','work','work','work'],reps:'10 a 12',rest:'1 min e meio',
+  musc:'Bumbum, parte de dentro e de trás da coxa',
+  passos:['Pés bem afastados, pontas viradas para fora.','Segure um halter com as duas mãos, pendurado entre as pernas, braços esticados.','Agache empurrando o bumbum para trás, costas retas, até onde tiver controle.','Suba empurrando o chão e aperte o bumbum lá em cima.'],
+  erros:['Curvar as costas.','Puxar o peso com os braços.'],
+  dica:'Os braços são só "ganchos": quem levanta são as pernas e o bumbum.',
+  ombro:'Ombros para trás e para baixo, braços relaxados.',
+  an:{eq:'db',hl:'leg',a:P([110,72],-90,90,90,[[110,140]]),b:P([92,100],-55,92,90,[[112,140]])}},
+ {n:'Coice na máquina de glúteo',ini:15,fim:23,sets:['work','work','work'],reps:'10 a 12 com cada perna',rest:'1 min',
+  musc:'Bumbum (glúteo)',
+  passos:['Apoie o peito ou os antebraços na máquina e coloque um pé na plataforma (ou o tornozelo na almofada).','Empurre a perna para trás, esticando o quadril.','Aperte o bumbum 1 segundo no final.','Volte devagar. Faça todas e troque de perna.'],
+  erros:['Arquear a lombar para levar a perna mais alto.','Fazer com impulso.'],
+  dica:'A perna não precisa subir muito: o importante é sentir o bumbum apertar. Sem a máquina, faça no cabo com tornozeleira.',
+  ombro:'Se a máquina tiver apoio para os antebraços, deixe o peso do corpo no peito, não nos ombros.',
+  an:{eq:'none',hl:'leg',a:P([110,80],-150,120,100,[[120,130,1],[104,140,1]]),b:P([110,80],-150,120,100,[[176,92,1],[104,140,1]])}},
+ {n:'Ponte de glúteo com peso',ini:23,fim:28,sets:['work','work'],reps:'12 a 15',rest:'1 min',
+  musc:'Bumbum (glúteo)',
+  passos:['Deite de barriga para cima, joelhos dobrados, pés no chão.','Apoie um halter ou anilha sobre o quadril e segure com as duas mãos.','Aperte o bumbum e suba o quadril até ficar em linha reta dos ombros aos joelhos.','Segure 1 segundo e desça devagar.'],
+  erros:['Arquear a lombar lá em cima.','Tirar os pés do chão.'],
+  dica:'Uma toalha dobrada entre o peso e o quadril deixa mais confortável.',
+  an:BRIDGE_W},
+ {n:'Caminhada lateral com elástico',ini:28,fim:32,sets:['work1','work1'],reps:'15 passos para cada lado',rest:'45 segundos',
+  musc:'Parte de cima e de lado do bumbum',
+  passos:['Elástico logo acima dos joelhos (mais difícil: nos tornozelos).','Pés na largura do quadril, joelhos um pouco dobrados.','Dê passos para o lado sem juntar os pés.','Volte para o outro lado.'],
+  erros:['Joelhos caindo para dentro.','Subir e descer o corpo a cada passo.'],
+  dica:'Se não tiver elástico, faça na cadeira abdutora: 2 séries de 20.',
+  an:FRONT_WALK},
+ {n:'Remada na máquina com apoio no peito',ini:32,fim:39,sets:['work','work','work'],reps:'10 a 12',rest:'1 min',
+  musc:'Costas (meio das costas)',
+  passos:['Peito apoiado na almofada, pegas na altura dos ombros ou um pouco abaixo.','Palmas uma de frente para a outra.','Puxe levando os cotovelos para trás, perto do corpo.','Junte as omoplatas e volte devagar.'],
+  erros:['Tirar o peito do apoio.','Encolher os ombros.'],
+  dica:'Mesma máquina do Treino B. Tente um pouquinho mais de peso que da última vez.',
+  an:ROW},
+ {n:'Exercícios do ombro: braços em "V" + rotação',ini:39,fim:45,sets:['ombro','ombro'],reps:'15 de cada',rest:'45 segundos',
+  musc:'Ombro e os músculos que o seguram no lugar',
+  passos:['Braços em "V": em pé, halteres bem leves, polegares para cima. Suba os braços um pouco abertos à frente até a altura dos ombros.','Logo em seguida, sem descansar: rotação com elástico, cotovelo grudado na cintura, girando o antebraço para fora.','Descanse 45 segundos e repita tudo.'],
+  erros:['Subir os braços acima da altura dos ombros.','Usar peso alto.'],
+  dica:'São os mesmos movimentos do aquecimento, agora como exercício. Peso bem leve: 0,5 a 2 kg.',
+  an:SCAP}
+]}
+];
+
+/* ---------- SÉRIES ---------- */
+const SETDEF={
+ aq1:{t:'Série de aquecimento',d:'Use mais ou menos metade do peso das próximas séries. Serve para ensaiar o movimento, não para cansar.',r:'10 a 12'},
+ work:{t:'Série principal',d:'Pare quando ainda conseguiria fazer mais 2 repetições bem feitas.',r:null},
+ work1:{t:'Série principal',d:'Vá perto do seu limite: pare quando conseguiria fazer só mais 1 ou 2.',r:null},
+ core:{t:'Série',d:'Devagar e com a barriga firme.',r:null},
+ ombro:{t:'Série',d:'Peso bem leve (0,5 a 2 kg) ou elástico fraco. Não pode doer mais que 3 (de 0 a 10).',r:null}
+};
+const LEVE={t:'Série principal',d:'Semanas 1–4: pare quando ainda conseguiria fazer mais 3. Agora o foco é aprender o movimento.',r:null};
+const WORK=['work','work1'];
+
+let fase=2;
+try{if(localStorage.getItem('ficha-gluteo:fase')==='1')fase=1}catch(e){}
+
+function setsFor(e){
+  let s=e.sets.slice();
+  if(fase===1){
+    const n=s.filter(x=>WORK.includes(x)).length;
+    if(n>=3){const i=s.lastIndexOf(s.filter(x=>WORK.includes(x)).pop());s.splice(i,1)}
+  }
+  return s;
+}
+function restFor(rest,tipo){return tipo==='aq1'?'1 min':rest}
+function setLine(e,tipo){
+  let d=SETDEF[tipo];
+  if(fase===1&&WORK.includes(tipo)) d=LEVE;
+  const r=d.r||e.reps;
+  return {t:d.t,d:d.d,r:r+(/repet|segund|passos|perna|cada|lado/.test(r)?'':' repetições')+' · descanso '+restFor(e.rest,tipo)};
+}
+function fmt(m){return String(Math.floor(m)).padStart(2,'0')+':00'}
+
+/* ---------- CORES POR TREINO ---------- */
+/* [fundo forte, texto sobre o fundo, destaque no claro, destaque no escuro] */
+const CORES={a:['#FF5A36','#FFFFFF','#E0401C','#FF7A5C'],b:['#2F5BFF','#FFFFFF','#2F5BFF','#7D97FF'],c:['#B8F200','#141414','#4F7A00','#C6F23A'],d:['#FF2E8B','#FFFFFF','#D6136C','#FF6AAD']};
+const dark=()=>{const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)};
+function applyColor(){
+  const c=CORES[cur],r=document.documentElement.style;
+  r.setProperty('--c',c[0]);r.setProperty('--on-c',c[1]);r.setProperty('--hl',dark()?c[3]:c[2]);
+}
+
+/* ---------- ANIMAÇÃO ---------- */
+const L1=34,L2=34,LT=38,LU=26,LF=24,FLOOR=143;
+const rad=d=>d*Math.PI/180, lerp=(a,b,t)=>a+(b-a)*t;
+function ik(h,a,s){
+  let dx=a[0]-h[0],dy=a[1]-h[1],d=Math.hypot(dx,dy)||1;
+  const mx=L1+L2-0.01; const ux=dx/d,uy=dy/d;
+  if(d>mx)d=mx;
+  const an=[h[0]+ux*d,h[1]+uy*d];
+  const hh=Math.sqrt(Math.max(0,L1*L1-(d/2)*(d/2)));
+  const k=[h[0]+ux*d/2+(-uy)*hh*s, h[1]+uy*d/2+ux*hh*s];
+  return {k,a:an};
+}
+const pt=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+function pose(an,p){
+  const A=an.a,B=an.b;
+  const h=[lerp(A.h[0],B.h[0],p),lerp(A.h[1],B.h[1],p)];
+  const tt=rad(lerp(A.t,B.t,p)),u=rad(lerp(A.u,B.u,p)),f=rad(lerp(A.f,B.f,p));
+  const S=[h[0]+LT*Math.cos(tt),h[1]+LT*Math.sin(tt)];
+  const hd=[S[0]+14*Math.cos(tt),S[1]+14*Math.sin(tt)];
+  const E=[S[0]+LU*Math.cos(u),S[1]+LU*Math.sin(u)];
+  const W=[E[0]+LF*Math.cos(f),E[1]+LF*Math.sin(f)];
+  const legs=A.legs.map((la,i)=>{const lb=B.legs[i];const r=ik(h,[lerp(la[0],lb[0],p),lerp(la[1],lb[1],p)],la[2]===undefined?-1:la[2]);return r});
+  return {h,S,hd,E,W,legs};
+}
+function figure(an,q,cls){
+  const hlA=an.hl==='arm'?' hl':'', hlL=an.hl==='leg'?' hl':'', hlT=an.hl==='torso'?' hl':'';
+  let o=`<g class="${cls}">`;
+  for(let i=q.legs.length-1;i>=0;i--){
+    const r=q.legs[i];
+    const foot=an.view==='frente'?'':` ${(r.a[0]+11).toFixed(1)},${(r.a[1]+1).toFixed(1)}`;
+    o+=`<polyline class="ln lb${hlL}${i?' far':''}" points="${pt(q.h)} ${pt(r.k)} ${pt(r.a)}${foot}"/>`;
+  }
+  o+=`<line class="ln tr${hlT}" x1="${q.h[0].toFixed(1)}" y1="${q.h[1].toFixed(1)}" x2="${q.S[0].toFixed(1)}" y2="${q.S[1].toFixed(1)}"/>`;
+  o+=`<circle class="hd" cx="${q.hd[0].toFixed(1)}" cy="${q.hd[1].toFixed(1)}" r="10"/>`;
+  o+=`<polyline class="ln lb${hlA}" points="${pt(q.S)} ${pt(q.E)} ${pt(q.W)}"/>`;
+  return o+'</g>';
+}
+function benchSvg(A){
+  const th=rad(A.t),tx=Math.cos(th),ty=Math.sin(th),nx=Math.sin(th),ny=-Math.cos(th),[hx,hy]=A.h;
+  const x1=hx+nx*9-tx*10,y1=hy+ny*9-ty*10,x2=hx+nx*9+tx*(LT+10),y2=hy+ny*9+ty*(LT+10);
+  return `<line class="bn" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`+
+   `<line class="bn" x1="${hx-12}" y1="${hy+10}" x2="${hx+38}" y2="${hy+10}"/>`+
+   `<line class="bn" x1="${hx+6}" y1="${hy+10}" x2="${hx+6}" y2="${FLOOR}"/>`;
+}
+function frame(an,p){
+  const q=pose(an,p);
+  let o=`<line class="floor" x1="-60" y1="${FLOOR+2}" x2="300" y2="${FLOOR+2}"/>`;
+  if(an.bench)o+=benchSvg(an.a);
+  (an.blocks||(an.block?[an.block]:[])).forEach(b=>{o+=`<rect class="blk" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="4"/>`});
+  if(an.cable)o+=`<line class="cab" x1="${q.W[0].toFixed(1)}" y1="${q.W[1].toFixed(1)}" x2="${an.cable[0]}" y2="${an.cable[1]}"/>`;
+  /* círculo no músculo que trabalha */
+  const g=an.hl==='arm'?q.S:an.hl==='torso'?[(q.h[0]+q.S[0])/2,(q.h[1]+q.S[1])/2]:q.h;
+  o+=`<circle class="glow" cx="${g[0].toFixed(1)}" cy="${g[1].toFixed(1)}" r="${(15+5*p).toFixed(1)}"/>`;
+  /* sombra da posição final */
+  const same=JSON.stringify(an.a)===JSON.stringify(an.b);
+  if(!same)o+=figure(an,pose(an,1),'ghost');
+  o+=figure(an,q,'');
+  const wx=q.W[0].toFixed(1),wy=q.W[1].toFixed(1);
+  if(an.eq==='db')o+=`<rect class="eq" x="${(q.W[0]-8).toFixed(1)}" y="${(q.W[1]-4).toFixed(1)}" width="16" height="8" rx="4"/>`;
+  if(an.eq==='bar')o+=`<circle class="eqs" cx="${wx}" cy="${wy}" r="9"/><circle class="eq" cx="${wx}" cy="${wy}" r="3"/>`;
+  if(an.eq==='grip')o+=`<circle class="eq" cx="${wx}" cy="${wy}" r="4"/>`;
+  return o;
+}
+const ease=ts=>{const c=0.5-0.5*Math.cos(ts*2*Math.PI/3.6);const x=Math.min(1,Math.max(0,(c-0.08)/0.84));return x*x*(3-2*x)};
+
+const live=new Map(); let running=false;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(ts){
+  live.forEach(o=>{o.svg.innerHTML=frame(o.an,ease(ts/(reduce?1600:1000)))});
+  if(live.size)requestAnimationFrame(loop);else running=false;
+}
+function box(an,ar){
+  const xs=[],ys=[];
+  [0,1].forEach(p=>{const q=pose(an,p);[q.h,q.S,q.hd,q.E,q.W].concat(...q.legs.map(r=>[r.k,r.a])).forEach(v=>{xs.push(v[0]);ys.push(v[1])})});
+  (an.blocks||(an.block?[an.block]:[])).forEach(b=>{xs.push(b[0],b[0]+b[2]);ys.push(b[1],b[1]+b[3])});
+  if(an.bench){xs.push(an.a.h[0]-16,an.a.h[0]+42);}
+  let x0=Math.min(...xs)-20,x1=Math.max(...xs)+22,y0=Math.min(...ys)-20,y1=FLOOR+10;
+  let w=x1-x0,h=y1-y0;
+  if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h);h=nh}
+  return [x0,y0,w,h].map(v=>v.toFixed(1)).join(' ');
+}
+function startLive(id,svg,an){
+  svg.setAttribute('viewBox',box(an,1.75));svg.dataset.key=id;
+  live.set(id,{svg,an});
+  if(!running){running=true;requestAnimationFrame(loop)}
+}
+
+/* ---------- ESTADO ---------- */
+const store={
+  get(k){try{return localStorage.getItem(k)==='1'}catch(e){return false}},
+  set(k,v){try{v?localStorage.setItem(k,'1'):localStorage.removeItem(k)}catch(e){}}
+};
+
+/* ---------- INTERFACE ---------- */
+const $app=document.getElementById('app'), $tabs=document.getElementById('tabs');
+let cur='a';
+try{const s=localStorage.getItem('ficha-gluteo:aba');if(['a','b','c','d'].includes(s))cur=s}catch(e){}
+const REPS=/repet|segund|passos|perna|cada|lado/;
+function exId(t,i){return t.id+(i+1)}
+function renderTabs(){
+  $tabs.innerHTML=TREINOS.map(t=>{const c=CORES[t.id];return `<button class="tab" role="tab" data-t="${t.id}" aria-selected="${t.id===cur}" style="--tc:${c[0]};--to:${c[1]};--th:${dark()?c[3]:c[2]}"><b>${t.letra}</b><span>${t.curto}</span></button>`}).join('');
+}
+function renderPhase(){
+  document.getElementById('ph1').setAttribute('aria-pressed',fase===1);
+  document.getElementById('ph2').setAttribute('aria-pressed',fase===2);
+}
+function renderHero(){
+  const t=TREINOS.find(x=>x.id===cur);
+  const main=t.ex.find(e=>!e.warm);
+  document.getElementById('heroTag').textContent=`Treino ${t.letra} · ${t.curto}`;
+}
+function figHtml(an,label,q,flipAttr){
+  const view=an.view==='frente'?'vista de frente':'vista de lado';
+  return `<div class="fig"><svg ${flipAttr||''} viewBox="0 0 240 150" role="img" aria-label="Animação: ${label}, ${view}"></svg>
+    <div class="figcap"><span>Boneco ${view} · sombra = posição final</span><span><button type="button" data-pause aria-pressed="false">Pausar</button> <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Ver vídeo real</a></span></div></div>`;
+}
+function warmHtml(t,e,i){
+  const id=exId(t,i);
+  const drills=e.drills.map((d,k)=>{
+    const key=`ficha-gluteo:f${fase}:${id}:${k}`;
+    const q=encodeURIComponent('como fazer '+d.n.replace(/"/g,'')+' execução correta');
+    return `<div class="drill">
+      <div class="dh"><span class="dn">${k+1}</span><div><h4>${d.n}</h4><span class="dose">${d.dose}</span></div></div>
+      ${figHtml(d.an,d.n.replace(/"/g,''),q,`data-di="${k}"`)}
+      <p class="why"><b>Para que serve:</b> ${d.por}</p>
+      <div><h3>Como fazer</h3><ol>${d.como.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+      <p class="why"><b>O que você deve sentir:</b> ${d.sentir}</p>
+      <div class="sh"><b>Cuidado:</b> ${d.cuidado}</div>
+      <div class="set"><input type="checkbox" id="${id}-s${k}" data-k="${key}" data-ex="${id}" ${store.get(key)?'checked':''}><label for="${id}-s${k}"><span class="t">Feito: ${d.n}</span><span class="r">${d.dose}</span></label></div>
+    </div>`}).join('');
+  return `<article class="ex warm" id="${id}">
+   <button class="exrow" aria-expanded="false" aria-controls="${id}-p">
+     <span class="exn"><span>0</span></span>
+     <span><span class="exname">${e.n}</span><span class="exmeta">${fmt(e.ini)}–${fmt(e.fim)} · ${e.drills.map(d=>d.n).join(' → ')}</span></span>
+     <span class="chev" aria-hidden="true">+</span>
+   </button>
+   <div class="panel" id="${id}-p" hidden>
+     <p class="intro">${WARM_INTRO}</p>
+     <div class="stages">${e.drills.map((d,k)=>`<div><b>${k+1}</b>${d.n}<span>${d.dose}</span></div>`).join('')}</div>
+     <p class="mus"><b>Trabalha:</b> ${e.musc}</p>
+     ${drills}
+     <div class="tip"><b>Depois do aquecimento:</b> ${WARM_NEXT}</div>
+   </div>
+  </article>`;
+}
+function exHtml(t,e,i){
+  if(e.warm) return warmHtml(t,e,i);
+  const id=exId(t,i);
+  const list=setsFor(e);
+  const sets=list.map((tp,j)=>{const l=setLine(e,tp);const k=`ficha-gluteo:f${fase}:${id}:${j}`;
+    return `<div class="set"><input type="checkbox" id="${id}-s${j}" data-k="${k}" data-ex="${id}" ${store.get(k)?'checked':''}><label for="${id}-s${j}"><span class="t">Série ${j+1} · ${l.t}</span><span class="d">${l.d}</span><span class="r">${l.r}</span></label></div>`}).join('');
+  const q=encodeURIComponent('como fazer '+e.n.replace(/\(.*?\)|"/g,'')+' execução correta');
+  return `<article class="ex" id="${id}">
+   <button class="exrow" aria-expanded="false" aria-controls="${id}-p">
+     <span class="exn"><span>${i}</span></span>
+     <span><span class="exname">${e.n}</span><span class="exmeta">${list.length} séries · ${e.reps}${REPS.test(e.reps)?'':' repetições'} · descanso ${e.rest}</span></span>
+     <span class="chev" aria-hidden="true">+</span>
+   </button>
+   <div class="panel" id="${id}-p" hidden>
+     ${figHtml(e.an,e.n.replace(/"/g,''),q)}
+     <p class="mus"><b>Músculos:</b> ${e.musc}</p>
+     <div><h3>Suas séries</h3><div class="sets">${sets}</div></div>
+     <div class="cols">
+       <div><h3>Como fazer</h3><ol>${e.passos.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+       <div><h3>Erros comuns</h3><ul>${e.erros.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+     </div>
+     <div class="tip"><b>Dica:</b> ${e.dica}</div>
+     ${e.ombro?`<div class="sh"><b>Ombro:</b> ${e.ombro}</div>`:''}
+   </div>
+  </article>`;
+}
+function cardioHtml(t){
+  const id=t.id+'cd';
+  const k=`ficha-gluteo:f${fase}:${id}:0`;
+  const opt={a:'Esteira subindo',b:'Bicicleta',c:'Esteira subindo',d:fase===2?'Bicicleta (pode alternar 1 min forte e 1 min leve)':'Escada ou bicicleta'}[t.id];
+  return `<article class="ex cardio" id="${id}">
+   <div class="exrow" style="cursor:default">
+     <span class="exn"><span>+</span></span>
+     <span><span class="exname">Cardio · 20 min</span><span class="exmeta">45:00–65:00 · ${opt}</span></span>
+     <span></span>
+   </div>
+   <div class="panel"><div class="sets"><div class="set"><input type="checkbox" id="${id}-s0" data-k="${k}" data-ex="${id}" ${store.get(k)?'checked':''}><label for="${id}-s0"><span class="t">20 minutos em ritmo de conversa</span><span class="d">Dá para conversar, mas não para cantar. Opções no fim da página.</span></label></div></div></div>
+  </article>`;
+}
+function renderTreino(){
+  live.clear();
+  applyColor();
+  const t=TREINOS.find(x=>x.id===cur);
+  const tl=t.ex.map((e,i)=>`<button style="flex:${e.fim-e.ini}" data-go="${exId(t,i)}" aria-label="${e.n.replace(/"/g,'')}, ${fmt(e.ini)} a ${fmt(e.fim)}">${e.warm?'0':i}</button>`).join('')+
+    `<button class="cd" style="flex:20" data-go="${t.id}cd" aria-label="Cardio, 20 minutos">cardio</button>`;
+  $app.innerHTML=`<div class="thead"><span class="k">Treino ${t.letra}</span><h2>${t.nome}</h2><span class="m">${t.ex.length-1} exercícios · 45 min + 20 min de cardio</span></div>
+   <div class="tl" aria-label="Linha do tempo do treino">${tl}</div>
+   <div class="tl-cap"><span>00:00</span><span>linha do tempo · toque para abrir</span><span>65:00</span></div>
+   ${t.ex.map((e,i)=>exHtml(t,e,i)).join('')}${cardioHtml(t)}`;
+  t.ex.forEach((e,i)=>refreshDone(exId(t,i)));
+  refreshDone(t.id+'cd');
+  renderHero();
+}
+function refreshDone(id){
+  const a=document.getElementById(id); if(!a)return;
+  const boxes=a.querySelectorAll('input[type=checkbox]');
+  a.classList.toggle('done',boxes.length>0&&[...boxes].every(b=>b.checked));
+}
+function exOf(art){
+  const t=TREINOS.find(x=>x.id===cur);
+  const idx=[...$app.querySelectorAll('.ex:not(.cardio)')].indexOf(art);
+  return t.ex[idx];
+}
+function toggle(art,open){
+  const btn=art.querySelector('.exrow'),panel=art.querySelector('.panel'),svgs=art.querySelectorAll('svg');
+  if(!svgs.length)return;
+  const e=exOf(art);
+  if(open===undefined)open=btn.getAttribute('aria-expanded')!=='true';
+  btn.setAttribute('aria-expanded',open);panel.hidden=!open;
+  svgs.forEach((svg,k)=>{const key=art.id+'-'+k;const an=e.drills?e.drills[k].an:e.an;
+    if(open)startLive(key,svg,an);else live.delete(key)});
+}
+document.addEventListener('click',ev=>{
+  const ph=ev.target.closest('[data-ph]');
+  if(ph){fase=+ph.dataset.ph;try{localStorage.setItem('ficha-gluteo:fase',String(fase))}catch(e){}renderPhase();renderTreino();return}
+  const tab=ev.target.closest('.tab');
+  if(tab){cur=tab.dataset.t;try{localStorage.setItem('ficha-gluteo:aba',cur)}catch(e){}renderTabs();renderTreino();return}
+  const go=ev.target.closest('[data-go]');
+  if(go){const a=document.getElementById(go.dataset.go);if(!a.classList.contains('cardio'))toggle(a,true);a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});return}
+  const pz=ev.target.closest('[data-pause]');
+  if(pz){const svg=pz.closest('.fig').querySelector('svg'),key=svg.dataset.key,art=pz.closest('.ex'),e=exOf(art);
+    const an=svg.dataset.di!==undefined?e.drills[+svg.dataset.di].an:e.an;
+    if(live.has(key)){live.delete(key);svg.innerHTML=frame(an,1);pz.textContent='Animar';pz.setAttribute('aria-pressed','true')}
+    else{startLive(key,svg,an);pz.textContent='Pausar';pz.setAttribute('aria-pressed','false')}
+    return}
+  const row=ev.target.closest('button.exrow');
+  if(row)toggle(row.closest('.ex'));
+});
+document.addEventListener('change',ev=>{
+  const c=ev.target.closest('input[data-k]');
+  if(c){store.set(c.dataset.k,c.checked);refreshDone(c.dataset.ex)}
+});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyColor();renderTabs()})}catch(e){}
+new MutationObserver(()=>{applyColor();renderTabs()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+renderPhase();renderTabs();renderTreino();
+}
+</script>
+</body></html>
